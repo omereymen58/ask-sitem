@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizli 💜</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#1a0033,#8a2be2);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Giriş ekranı */
+#loginBox{
+    margin-top:120px;
+}
+
+/* kutular */
+.box{
+    background: rgba(255,255,255,0.12);
+    padding:25px;
+    border-radius:20px;
+    max-width:500px;
+    margin:auto;
+    backdrop-filter: blur(10px);
+}
+
+input{
+    width:80%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* oyun */
+#game{
+    display:none;
+    margin-top:50px;
+}
+
+#final{
+    display:none;
+}
+
+/* kalpler */
+.heart{
+    position:absolute;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10%);}
+    100%{transform:translateY(110vh);}
+}
+
+/* final animasyon */
+@keyframes pop{
+    from{transform:scale(0.3); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#final{
+    animation: pop 1s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 müzik -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<!-- 🔐 GİRİŞ -->
+<div id="loginBox">
+<div class="box">
+<h2>💜 Gizli Kapı 💜</h2>
+<p>Bir isim yaz...</p>
+
+<input id="name" placeholder="isim...">
+<br>
+<button onclick="login()">GİR</button>
+
+<p id="err"></p>
+</div>
+</div>
+
+<!-- 🎮 OYUN -->
+<div id="game">
+
+<div class="box">
+<h2>💜 Mini Test 💜</h2>
+
+<h3 id="q"></h3>
+<input id="a">
+<br>
+<button onclick="check()">Gönder</button>
+
+<p id="msg"></p>
+</div>
+
+</div>
+
+<!-- 🎉 FİNAL -->
+<div id="final">
+<h1>🎉 HOSGELDIN ASGIM 🎉</h1>
+
+<div class="box">
+<h2>💜 1. AYIMIZ KUTLU OLSUN 💜</h2>
+
+<p>
+Bu sadece bir oyun değil 😌<br><br>
+
+Seninle geçen 1 ayımızı harika mükemmel süperdi.<br>
+Gülmek, konuşmak, saçmalamak bile iyi geldi.<br><br>
+
+İyi ki varsın ASGIMMMMMMMM 💜<br><br>
+
+<b>Seni seviyorum.</b><br>
+Ve bu daha başlangıç.
+</p>
+</div>
+</div>
+
+<script>
+
+let allowedName = "azra hanım akbulut";
+
+const questions = [
+"Ben en çok neyi severim?",
+"En sevdiğim çiçek nedir?",
+"Beni en çok ne mutlu eder?"
+];
+
+const answers = [
+"azra hanım akbulut",
+"azra hanım akbulut",
+"azra hanım akbulut"
+];
+
+let i = 0;
+
+/* giriş */
+function login(){
+
+let n = document.getElementById("name").value.toLowerCase().trim();
+
+if(n === allowedName){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("game").style.display="block";
+document.getElementById("q").innerText = questions[0];
+}else{
+document.getElementById("err").innerText="Yanlış giriş 😌";
+}
+}
+
+/* oyun */
+function check(){
+
+let val = document.getElementById("a").value.toLowerCase().trim();
+
+if(val === answers[i]){
+i++;
+
+document.getElementById("msg").innerText="Doğru 💜";
+
+if(i < questions.length){
+document.getElementById("q").innerText = questions[i];
+document.getElementById("a").value="";
+}else{
+document.getElementById("game").style.display="none";
+document.getElementById("final").style.display="block";
+hearts();
+}
+}else{
+document.getElementById("msg").innerText="Yanlış 😌";
+shake();
+}
+}
+
+/* efekt */
+function shake(){
+document.body.style.transform="translateX(10px)";
+setTimeout(()=>document.body.style.transform="translateX(-10px)",100);
+setTimeout(()=>document.body.style.transform="translateX(0)",200);
+}
+
+/* kalpler */
+function hearts(){
+for(let i=0;i<80;i++){
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="💜";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*20)+"px";
+h.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(h);
+}
+}
+
+</script>
+
+</body>
+</html>
